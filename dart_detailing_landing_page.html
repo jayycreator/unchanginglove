@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --navy: #0A2342;
+    --blue: #1566C0;
+    --blue-light: #2E86DE;
+    --ice: #E8F2FC;
+    --white: #FFFFFF;
+    --text: #0A2342;
+    --muted: #5A6A7E;
+    --border: #C8DCF0;
+  }
+  body { font-family: 'DM Sans', sans-serif; color: var(--text); background: var(--white); }
+  .display { font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: 0.02em; }
+
+  /* NAV */
+  nav { background: var(--navy); padding: 16px 32px; display: flex; justify-content: space-between; align-items: center; }
+  .logo { font-family: 'Barlow Condensed', sans-serif; font-size: 26px; font-weight: 800; color: var(--white); letter-spacing: 0.05em; text-transform: uppercase; }
+  .logo span { color: var(--blue-light); }
+  nav a { color: rgba(255,255,255,0.75); text-decoration: none; font-size: 14px; font-weight: 500; margin-left: 24px; }
+  nav a:hover { color: white; }
+
+  /* HERO */
+  .hero { background: var(--navy); padding: 64px 32px 72px; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; top: -60px; right: -80px; width: 420px; height: 420px; border-radius: 50%; background: rgba(30,100,200,0.12); }
+  .hero::after { content: ''; position: absolute; bottom: -100px; right: 80px; width: 260px; height: 260px; border-radius: 50%; background: rgba(30,100,200,0.08); }
+  .hero-inner { max-width: 640px; position: relative; z-index: 1; }
+  .hero-badge { display: inline-block; background: rgba(46,134,222,0.2); border: 1px solid rgba(46,134,222,0.4); color: #7EC8F8; font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; padding: 6px 14px; border-radius: 20px; margin-bottom: 20px; }
+  .hero h1 { font-family: 'Barlow Condensed', sans-serif; font-size: 58px; font-weight: 800; color: var(--white); line-height: 1.0; text-transform: uppercase; letter-spacing: 0.02em; margin-bottom: 16px; }
+  .hero h1 span { color: var(--blue-light); }
+  .hero p { font-size: 17px; color: rgba(255,255,255,0.7); line-height: 1.6; margin-bottom: 32px; max-width: 480px; }
+  .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn-primary { background: var(--blue-light); color: white; border: none; padding: 14px 28px; border-radius: 6px; font-size: 15px; font-weight: 500; cursor: pointer; font-family: 'DM Sans', sans-serif; }
+  .btn-outline { background: transparent; color: white; border: 1.5px solid rgba(255,255,255,0.35); padding: 14px 28px; border-radius: 6px; font-size: 15px; font-weight: 500; cursor: pointer; font-family: 'DM Sans', sans-serif; }
+
+  /* STATS STRIP */
+  .stats { background: var(--blue); display: flex; justify-content: center; gap: 0; }
+  .stat { padding: 20px 40px; text-align: center; border-right: 1px solid rgba(255,255,255,0.15); }
+  .stat:last-child { border-right: none; }
+  .stat-num { font-family: 'Barlow Condensed', sans-serif; font-size: 28px; font-weight: 800; color: white; }
+  .stat-label { font-size: 12px; color: rgba(255,255,255,0.7); text-transform: uppercase; letter-spacing: 0.06em; }
+
+  /* SECTION */
+  section { padding: 64px 32px; }
+  .section-label { font-size: 12px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--blue); margin-bottom: 10px; }
+  .section-title { font-family: 'Barlow Condensed', sans-serif; font-size: 38px; font-weight: 800; color: var(--navy); text-transform: uppercase; line-height: 1.05; margin-bottom: 8px; }
+  .section-sub { font-size: 15px; color: var(--muted); max-width: 480px; line-height: 1.6; margin-bottom: 40px; }
+
+  /* SERVICES */
+  .services-bg { background: #F4F8FE; }
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; }
+  .service-card { background: white; border: 1px solid var(--border); border-radius: 10px; padding: 24px 20px; }
+  .service-icon { width: 40px; height: 40px; background: var(--ice); border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-bottom: 14px; }
+  .service-icon svg { width: 20px; height: 20px; stroke: var(--blue); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .service-card h3 { font-size: 15px; font-weight: 500; color: var(--navy); margin-bottom: 6px; }
+  .service-card p { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+  /* PRICING */
+  .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+  .price-card { border: 1.5px solid var(--border); border-radius: 12px; padding: 28px 24px; background: white; }
+  .price-card.featured { border-color: var(--blue); background: var(--navy); }
+  .price-card .size { font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 6px; }
+  .price-card.featured .size { color: rgba(255,255,255,0.55); }
+  .price-card .type { font-family: 'Barlow Condensed', sans-serif; font-size: 22px; font-weight: 700; color: var(--navy); text-transform: uppercase; margin-bottom: 4px; }
+  .price-card.featured .type { color: white; }
+  .price-card .example { font-size: 12px; color: var(--muted); margin-bottom: 20px; }
+  .price-card.featured .example { color: rgba(255,255,255,0.5); }
+  .price-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-top: 1px solid var(--border); font-size: 13px; }
+  .price-card.featured .price-row { border-color: rgba(255,255,255,0.12); }
+  .price-row span:first-child { color: var(--muted); }
+  .price-card.featured .price-row span:first-child { color: rgba(255,255,255,0.6); }
+  .price-row span:last-child { font-weight: 500; color: var(--navy); }
+  .price-card.featured .price-row span:last-child { color: white; }
+  .badge-pop { display: inline-block; background: var(--blue-light); color: white; font-size: 11px; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; padding: 4px 10px; border-radius: 20px; margin-bottom: 10px; }
+
+  /* ADD ONS */
+  .addons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+  .addon { background: var(--ice); border: 1px solid var(--border); border-radius: 8px; padding: 12px 18px; }
+  .addon-name { font-size: 14px; font-weight: 500; color: var(--navy); }
+  .addon-price { font-size: 13px; color: var(--blue); margin-top: 2px; }
+
+  /* REVIEWS */
+  .reviews-bg { background: #F4F8FE; }
+  .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+  .review-card { background: white; border: 1px solid var(--border); border-radius: 12px; padding: 24px; }
+  .stars { color: #F4A321; font-size: 14px; margin-bottom: 10px; }
+  .review-card p { font-size: 14px; color: #3A4A5E; line-height: 1.6; margin-bottom: 14px; font-style: italic; }
+  .reviewer { font-size: 13px; font-weight: 500; color: var(--navy); }
+  .reviewer-sub { font-size: 12px; color: var(--muted); }
+  .review-cta { margin-top: 36px; background: var(--navy); border-radius: 12px; padding: 32px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+  .review-cta p { color: rgba(255,255,255,0.8); font-size: 15px; max-width: 400px; line-height: 1.5; }
+  .review-cta p strong { color: white; display: block; font-size: 18px; font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; font-weight: 700; letter-spacing: 0.03em; margin-bottom: 4px; font-size: 22px; }
+
+  /* CONTACT */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  @media (max-width: 600px) { .contact-grid { grid-template-columns: 1fr; } .hero h1 { font-size: 42px; } .stats { flex-wrap: wrap; } }
+  .contact-info { display: flex; flex-direction: column; gap: 16px; }
+  .contact-item { display: flex; align-items: flex-start; gap: 12px; }
+  .contact-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--blue-light); margin-top: 6px; flex-shrink: 0; }
+  .contact-item strong { font-size: 14px; font-weight: 500; color: var(--navy); display: block; }
+  .contact-item span { font-size: 13px; color: var(--muted); }
+  .contact-form { display: flex; flex-direction: column; gap: 12px; }
+  .contact-form input, .contact-form select, .contact-form textarea {
+    width: 100%; padding: 11px 14px; border: 1.5px solid var(--border); border-radius: 7px;
+    font-size: 14px; font-family: 'DM Sans', sans-serif; color: var(--navy); outline: none; background: white;
+  }
+  .contact-form input:focus, .contact-form select:focus, .contact-form textarea:focus { border-color: var(--blue-light); }
+  .contact-form textarea { resize: vertical; min-height: 90px; }
+  .submit-btn { background: var(--navy); color: white; border: none; padding: 14px; border-radius: 7px; font-size: 15px; font-weight: 500; cursor: pointer; font-family: 'DM Sans', sans-serif; }
+
+  /* FOOTER */
+  footer { background: var(--navy); padding: 28px 32px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+  footer .logo { font-size: 20px; }
+  footer p { font-size: 13px; color: rgba(255,255,255,0.45); }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Dart <span>Detailing</span></div>
+  <div>
+    <a href="#services">Services</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#contact">Book Now</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">Minneapolis–St. Paul Suburbs</div>
+    <h1>Your Car.<br><span>Detailed Right.</span></h1>
+    <p>Professional mobile and in-person auto detailing. We come to you or you come to us — either way, your vehicle leaves looking its absolute best.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Book a Detail</button>
+      <button class="btn-outline" onclick="document.getElementById('pricing').scrollIntoView({behavior:'smooth'})">See Pricing</button>
+    </div>
+  </div>
+</div>
+
+<div class="stats">
+  <div class="stat"><div class="stat-num">Mobile</div><div class="stat-label">We come to you</div></div>
+  <div class="stat"><div class="stat-num">5★</div><div class="stat-label">Rated service</div></div>
+  <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Satisfaction focus</div></div>
+</div>
+
+<section id="services" class="services-bg">
+  <div class="section-label">What we do</div>
+  <div class="section-title">Our Services</div>
+  <div class="section-sub">From a quick exterior refresh to a full interior and exterior detail — we handle it all with care and precision.</div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0"/><path d="M12 8v4l3 3"/></svg></div>
+      <h3>Exterior Wash & Dry</h3>
+      <p>Hand wash, rinse, and full dry — no water spots left behind.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2v-4M9 21H5a2 2 0 0 1-2-2v-4m0 0h18"/></svg></div>
+      <h3>Interior Vacuum & Wipe-Down</h3>
+      <p>Full vacuum, dash wipe, door panels, and console cleaning.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg></div>
+      <h3>Full Detail</h3>
+      <p>Complete interior + exterior treatment. The works.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></div>
+      <h3>Window Cleaning</h3>
+      <p>Interior and exterior glass — streak-free and crystal clear.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg></div>
+      <h3>Tire & Rim Cleaning</h3>
+      <p>Brake dust removal, tire dressing, and rim shine.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2"/><path d="M8 12h8M12 8l4 4-4 4"/></svg></div>
+      <h3>Tornador Debris Blowout</h3>
+      <p>Compressed air tool that blasts debris from vents, seams, and tight gaps.</p>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="section-label">Transparent pricing</div>
+  <div class="section-title">Simple & Fair Rates</div>
+  <div class="section-sub">Prices based on vehicle size. Add-ons listed below for extra conditions. No surprises.</div>
+  <div class="pricing-grid">
+    <div class="price-card">
+      <div class="size">Small</div>
+      <div class="type">Compact</div>
+      <div class="example">Civic, Corolla, Fit</div>
+      <div class="price-row"><span>Exterior Wash</span><span>$30</span></div>
+      <div class="price-row"><span>Interior</span><span>$40</span></div>
+      <div class="price-row"><span>Full Detail</span><span>$65</span></div>
+      <div class="price-row"><span>Windows</span><span>$15</span></div>
+      <div class="price-row"><span>Tires & Rims</span><span>$15</span></div>
+    </div>
+    <div class="price-card featured">
+      <div class="badge-pop">Most common</div>
+      <div class="size">Mid-size</div>
+      <div class="type">Sedan / Crossover</div>
+      <div class="example">Camry, Accord, CR-V</div>
+      <div class="price-row"><span>Exterior Wash</span><span>$40</span></div>
+      <div class="price-row"><span>Interior</span><span>$50</span></div>
+      <div class="price-row"><span>Full Detail</span><span>$80</span></div>
+      <div class="price-row"><span>Windows</span><span>$20</span></div>
+      <div class="price-row"><span>Tires & Rims</span><span>$20</span></div>
+    </div>
+    <div class="price-card">
+      <div class="size">Large</div>
+      <div class="type">SUV / Truck</div>
+      <div class="example">Tahoe, F-150, Suburban</div>
+      <div class="price-row"><span>Exterior Wash</span><span>$55</span></div>
+      <div class="price-row"><span>Interior</span><span>$65</span></div>
+      <div class="price-row"><span>Full Detail</span><span>$110</span></div>
+      <div class="price-row"><span>Windows</span><span>$25</span></div>
+      <div class="price-row"><span>Tires & Rims</span><span>$25</span></div>
+    </div>
+  </div>
+
+  <div style="margin-top: 40px;">
+    <div class="section-label">Add-ons</div>
+    <p style="font-size:14px; color:var(--muted); margin-bottom: 16px;">Condition-based add-ons applied at time of booking or inspection.</p>
+    <div class="addons">
+      <div class="addon"><div class="addon-name">Pet hair removal</div><div class="addon-price">+$20–$40</div></div>
+      <div class="addon"><div class="addon-name">Heavy stain treatment</div><div class="addon-price">+$15–$30</div></div>
+      <div class="addon"><div class="addon-name">Tornador blowout (standalone)</div><div class="addon-price">+$20</div></div>
+    </div>
+    <p style="font-size: 12px; color: var(--muted); margin-top: 14px;">* Add-on pricing depends on severity. You'll be informed before any extra charges are applied.</p>
+  </div>
+</section>
+
+<section id="reviews" class="reviews-bg">
+  <div class="section-label">What people say</div>
+  <div class="section-title">Reviews</div>
+  <div class="section-sub">Real feedback from real customers in the Minneapolis–St. Paul area.</div>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p>"My SUV looked better than the day I bought it. Couldn't believe how clean the interior was — even got the dog hair out."</p>
+      <div class="reviewer">Sarah M.</div>
+      <div class="reviewer-sub">Woodbury, MN</div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p>"Super professional, showed up on time, and was thorough. The rim cleaning alone was worth it. Will be a repeat customer."</p>
+      <div class="reviewer">James T.</div>
+      <div class="reviewer-sub">Roseville, MN</div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p>"Booked a full detail before selling my car and got $500 more than I expected. 100% worth every penny."</p>
+      <div class="reviewer">Lisa K.</div>
+      <div class="reviewer-sub">Eagan, MN</div>
+    </div>
+  </div>
+  <div class="review-cta">
+    <p><strong>Happy with your detail?</strong>Leaving a review helps us grow and helps others find a detailer they can trust.</p>
+    <button class="btn-primary" style="white-space:nowrap;">Leave a Google Review</button>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-label">Get in touch</div>
+  <div class="section-title">Book Your Detail</div>
+  <div class="section-sub">Reach out to schedule or ask any questions. We serve the Minneapolis–St. Paul suburbs and can come to you or have you drop off.</div>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <div class="contact-item">
+        <div class="contact-dot"></div>
+        <div><strong>Service Area</strong><span>Minneapolis–St. Paul Suburbs, MN</span></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-dot"></div>
+        <div><strong>Mobile or Drop-Off</strong><span>We come to you, or you come to us — your choice.</span></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-dot"></div>
+        <div><strong>Response Time</strong><span>Typically within a few hours</span></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-dot"></div>
+        <div><strong>Referrals Welcome</strong><span>Send a friend — word of mouth is how we grow.</span></div>
+      </div>
+    </div>
+    <div class="contact-form">
+      <input type="text" placeholder="Your name" />
+      <input type="text" placeholder="Phone or email" />
+      <select>
+        <option value="">Vehicle size...</option>
+        <option>Small (Compact)</option>
+        <option>Mid-size (Sedan / Crossover)</option>
+        <option>Large (SUV / Truck)</option>
+      </select>
+      <select>
+        <option value="">Service interested in...</option>
+        <option>Exterior Wash & Dry</option>
+        <option>Interior Vacuum & Wipe-Down</option>
+        <option>Full Detail</option>
+        <option>Window Cleaning</option>
+        <option>Tire & Rim Cleaning</option>
+        <option>Tornador Blowout</option>
+        <option>Not sure — just want a quote</option>
+      </select>
+      <textarea placeholder="Anything else we should know? (pet hair, stains, etc.)"></textarea>
+      <button class="submit-btn">Send Booking Request</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="logo">Dart <span style="color:var(--blue-light)">Detailing</span></div>
+  <p>Serving the Minneapolis–St. Paul Suburbs &nbsp;·&nbsp; Mobile & Drop-Off Available</p>
+  <p style="color:rgba(255,255,255,0.3);">© 2025 Dart Detailing</p>
+</footer>
+
+</body>
+</html>
